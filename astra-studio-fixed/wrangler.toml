@@ -1,0 +1,17 @@
+# Cloudflare Workers / Pages configuration for ASTRA STUDIO
+# Docs: https://developers.cloudflare.com/workers/wrangler/configuration/
+
+name = "astra-studio-pro"
+compatibility_date = "2024-09-23"
+
+# nodejs_compat lets Workers use Node.js-compatible globals (crypto, process.env, etc.)
+# This is required for TanStack Start / Nitro SSR on Cloudflare.
+compatibility_flags = ["nodejs_compat"]
+
+# Nitro outputs the SSR worker to .output/server/index.mjs
+# Cloudflare Pages reads the _worker.js from the build output directory.
+# These are set via Cloudflare Pages build settings — no change needed here.
+
+[vars]
+# Public vars (non-secret). Secrets go in the dashboard, NOT here.
+NODE_ENV = "production"
